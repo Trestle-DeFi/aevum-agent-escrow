@@ -1,0 +1,9 @@
+/out
+/.env
+/broadcast
+/cache
+*.json
+!foundry.toml
+!package.json
+.DS_Store
+node_modules
