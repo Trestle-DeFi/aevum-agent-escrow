@@ -96,7 +96,6 @@ contract AevumAgentEscrow {
         if (payee == address(0)) revert ZeroAddress();
         if (amount == 0) revert ZeroAmount();
         if (sessionExpiry <= block.timestamp) revert InvalidExpiry();
-        if (maxPerTx > amount) revert OverLimit();
         if (sessionAgent != address(0) && revokedAgents[sessionAgent]) revert AgentRevokedError();
 
         if (!tusd8.receiveWithAuthorization(payer, address(this), amount, validAfter, validBefore, authorization)) {
