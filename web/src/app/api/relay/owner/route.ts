@@ -6,8 +6,8 @@ import {
   type Address,
 } from "viem";
 import { privateKeyToAccount } from "viem/accounts";
-import { AEVUM, ESCROW_ADDRESS } from "@/lib/chains";
-import { escrowAbi } from "@/lib/abi";
+import { AEVUM, ESCROW_ADDRESS } from "../../../../lib/chains";
+import { escrowAbi } from "../../../../lib/abi";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";

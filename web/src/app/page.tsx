@@ -22,8 +22,8 @@ import {
   TUSD8_ADDRESS,
   addressLink,
   txLink,
-} from "@/lib/chains";
-import { escrowAbi, registryAbi } from "@/lib/abi";
+} from "../lib/chains";
+import { escrowAbi, registryAbi } from "../lib/abi";
 import {
   connect,
   ensureAevumChain,
@@ -32,7 +32,7 @@ import {
   injected,
   publicClient,
   walletClientFor,
-} from "@/lib/wallet";
+} from "../lib/wallet";
 
 type Tab = "fund" | "release" | "guardrails";
 type Notice = { kind: "info" | "ok" | "bad"; msg: string } | null;
