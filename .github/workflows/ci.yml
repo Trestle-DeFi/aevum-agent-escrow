@@ -1,0 +1,31 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  contracts:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+      - uses: foundry-rs/foundry-toolchain@v1
+        with:
+          version: stable
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Build
+        run: forge build --sizes
+      - name: Shanghai opcode check
+        run: node tools/check-shanghai.mjs out
+      - name: Unit tests
+        run: forge test -vv
+      - name: Fork tests (real tUSD8 and ERC-8004)
+        continue-on-error: true
+        env:
+          AEVUM_RPC_URL: https://rpc-test.qday.info
+        run: forge test --match-path 'test/fork/*' -vv

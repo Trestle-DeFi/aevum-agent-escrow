@@ -1,10 +1,17 @@
-/out
-/.env
-/broadcast
-/cache
-*.json
-!foundry.toml
-!package.json
+# Foundry build artifacts
+out/
+cache/
+broadcast/
+
+# Secrets — never commit any env file
+.env*
+!.env.example
+
+# Node / web app
+node_modules/
+web/.next/
+web/.env*.local
+
+# Misc
 .DS_Store
-node_modules
-lib
+lib/
