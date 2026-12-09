@@ -14,4 +14,5 @@ web/.env*.local
 
 # Misc
 .DS_Store
-lib/
+# Foundry dependencies (root only; keep web/src/lib/ tracked)
+/lib/
