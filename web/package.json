@@ -5,7 +5,9 @@
   "scripts": {
     "dev": "next dev -p 3000",
     "build": "next build",
-    "start": "next start -p 3000"
+    "start": "next start -p 3000",
+    "netlify:build": "next build",
+    "deploy:netlify": "netlify deploy --build --dir .next --functions .netlify/functions"
   },
   "dependencies": {
     "next": "14.2.32",
@@ -14,9 +16,13 @@
     "viem": "^2.21.44"
   },
   "devDependencies": {
+    "@netlify/plugin-nextjs": "^5.16.11",
     "@types/node": "22.7.5",
     "@types/react": "18.3.11",
     "@types/react-dom": "18.3.1",
     "typescript": "5.6.3"
+  },
+  "engines": {
+    "node": ">=24 <25"
   }
 }

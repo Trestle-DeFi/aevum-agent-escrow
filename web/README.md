@@ -43,6 +43,13 @@ payer. The payer needs no tQDAY for funding (gasless), only for release/refund.
 All chain settings are env-driven (see `.env.example`): RPC URL, explorer, chain id, escrow
 / tUSD8 / registry addresses and the default payee (ERC-8004 agent 1).
 
+## Deployment
+
+The app can be deployed to Netlify as a Next.js application. Netlify's Git integration
+rebuilds and redeploys it after each push to the deployment branch. The App Router API routes
+are deployed as serverless functions; required secrets must be configured only in the hosting
+provider's server-side environment.
+
 ## Notes
 
 - **tUSD8 has 6 decimals** (verified on-chain: `decimals() == 6`; 1 tUSD8 = 1,000,000 base
