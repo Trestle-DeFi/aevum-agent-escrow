@@ -29,17 +29,40 @@ Funding is gasless for the payer: they sign an EIP-3009 `ReceiveWithAuthorizatio
 
 | Contract | Address | Explorer |
 |----------|---------|----------|
-| `AevumAgentEscrow` | TBD — deploy to Aevum testnet | TBD |
-| tUSD8 | `0x456569838f1d43009A91ebA4263147Afd7233483` | TBD |
-| ERC-8004 Registry | `0xF45E7f39Caba1d2055f613970575a7e7069636Be` | TBD |
+| `AevumAgentEscrow` | `0x9eD90e296D078Ec4621Dc18d4737dDe951551c88` | [View](https://explorer-test.qday.info/address/0x9eD90e296D078Ec4621Dc18d4737dDe951551c88) |
+| tUSD8 | `0x456569838f1d43009A91ebA4263147Afd7233483` | [View](https://explorer-test.qday.info/address/0x456569838f1d43009A91ebA4263147Afd7233483) |
+| ERC-8004 Registry | `0xF45E7f39Caba1d2055f613970575a7e7069636Be` | [View](https://explorer-test.qday.info/address/0xF45E7f39Caba1d2055f613970575a7e7069636Be) |
 
-> Explorer source verification isn't live yet — contract addresses + a link to this repo's exact commit serve as proof of deployment.
+## Live deployment (9 Dec 2026)
+
+| Item | Value |
+|------|-------|
+| Deployment tx | `0xbbe67e6f2d5076f9f33b7a1b3d05b614ebc897721722c76b9e94761c4ec7459f` |
+| Deployer / owner | `0x9280b24542a52cEE54a78dB65A497D8BeC4BAB94` |
+| Verified | ✅ Blockscout, fully verified — Solidity `v0.8.24+commit.e11b9ed9`, `shanghai`, optimizer on (GUID: `9ed90e296d078ec4621dc18d4737dde951551c886b18800f`) |
+| Gas used | 1,134,729 @ 1 gwei ≈ 0.001135 tQDAY |
+
+The deployed bytecode is reproducible from this repository at the commit referenced in the submission (Solidity 0.8.24, Shanghai EVM, optimizer 200 runs).
 
 ## Guardrails (demo-ready)
 
-- `maxPerTx` — blocks payouts over the per-escrow cap (prompt-injection / over-limit demo)
-- `sessionExpiry` — escrows expire; refunds only after expiry
-- `revokeAgent(address)` — instant kill-switch; owner revokes a session agent, all its escrows block
+- `maxPerTx` — caps the payout: `release` pays the full escrow amount in one settlement and reverts with `OverLimit` if `amount > maxPerTx`. The payer signs both values, so the cap always bounds what the session agent can move.
+- `sessionExpiry` — escrows expire; release is allowed up to and including the expiry timestamp, refunds only strictly after it
+- `revokeAgent(address)` — instant kill-switch; the owner revokes a session agent and every escrow delegating to it blocks (including payer-initiated releases) until the session expires
+
+## Trust & limitations
+
+Read before integrating:
+
+- **The contract owner is a hot EOA with unconditional powers.** `cancel(id)` refunds the payer at any time — even after the seller delivered but before release — and `revokeAgent` is permanent (no un-revoke). There is no `transferOwnership` or timelock. In production this role should be a multisig with a time-locked cancel.
+- **`release` is an attestation, not proof of delivery.** The contract trusts the payer (or delegated session agent) to release only after delivery. A dispute window or delivery attestation is future work.
+- **The payee is checked at release time.** If the ERC-8004 registrant changes `getAgentWallet(agentId)` after funding, release reverts (`PayeeWalletMismatch`) until the session expires and the payer refunds.
+- **Order ids are client-generated `bytes32`.** They are globally unique on this contract; a predictable id can be reserved by an unrelated party, making a targeted `create` revert (`OrderAlreadyUsed`). Clients must use random 32-byte ids — the demo UI does.
+- **An escrow signed with `amount > maxPerTx` can never be released**; the payer can only refund after expiry. Clients should always set `maxPerTx >= amount`.
+
+## Demo UI
+
+A three-screen demo app lives in `web/` (Next.js + viem): **Fund** (EIP-3009 signature, relayer submits `create` gaslessly), **Release** (payer or session agent settles), **Guardrails** (over-limit, revoked-agent and expired-refund paths with plain-language errors). See `web/README.md`.
 
 ## Judging criteria mapping
 
