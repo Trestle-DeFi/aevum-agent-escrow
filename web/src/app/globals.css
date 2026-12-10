@@ -259,3 +259,18 @@ footer.foot {
   font-size: 12px;
   text-align: center;
 }
+
+.demo-link {
+  display: inline-block;
+  padding: 7px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--panel);
+  color: var(--text);
+  font-weight: 600;
+}
+
+.demo-link:hover {
+  border-color: var(--accent);
+  text-decoration: none;
+}

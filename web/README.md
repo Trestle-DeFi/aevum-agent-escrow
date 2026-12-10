@@ -7,7 +7,7 @@ wallet SDKs — plain injected-wallet (`window.ethereum`) flows with MetaMask/Ra
 
 ## Demo video
 
-[`aevum-agent-escrow-demo.mp4`](./public/aevum-agent-escrow-demo.mp4) — a 2:30 walkthrough of gasless funding, delivery and release, on-chain proof, and the spend-cap, revocation, and expiry guardrails.
+[https://aevum-agent.netlify.app/aevum-agent-escrow-demo.mp4](https://aevum-agent.netlify.app/aevum-agent-escrow-demo.mp4) — a 2:30 walkthrough of gasless funding, delivery and release, on-chain proof, and the spend-cap, revocation, and expiry guardrails.
 
 ## Screens
 

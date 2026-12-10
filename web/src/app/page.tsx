@@ -52,6 +52,7 @@ type EscrowView = {
 };
 
 const ZERO = "0x0000000000000000000000000000000000000000" as Address;
+const DEMO_VIDEO_URL = "https://aevum-agent.netlify.app/aevum-agent-escrow-demo.mp4";
 
 function Status({ kind, children }: { kind: "info" | "ok" | "bad"; children: React.ReactNode }) {
   return <div className={`status ${kind}`}>{children}</div>;
@@ -157,6 +158,11 @@ export default function Home() {
         <a href={addressLink(REGISTRY_ADDRESS)} target="_blank" rel="noreferrer">
           {REGISTRY_ADDRESS.slice(0, 10)}…
         </a>
+        <div style={{ marginTop: 10 }}>
+          <a className="demo-link" href={DEMO_VIDEO_URL} target="_blank" rel="noreferrer">
+            ▶ Watch the 2:30 demo video
+          </a>
+        </div>
         <div style={{ marginTop: 6 }}>
           Note: Aevum testnet block timestamps run faster than wall clock — session windows
           are labeled in <b>chain time</b>.
