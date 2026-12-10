@@ -64,6 +64,8 @@ Read before integrating:
 
 A three-screen demo app lives in `web/` (Next.js + viem): **Fund** (EIP-3009 signature, relayer submits `create` gaslessly), **Release** (payer or session agent settles), **Guardrails** (over-limit, revoked-agent and expired-refund paths with plain-language errors). See `web/README.md`.
 
+A 2:30 narrated walkthrough with subtitles is available at [`web/public/aevum-agent-escrow-demo.mp4`](./web/public/aevum-agent-escrow-demo.mp4).
+
 ## Judging criteria mapping
 
 See `JUDGING.md` — maps live Aevum explorer tx hashes to all 7 judging criteria.
@@ -90,7 +92,7 @@ forge script script/Deploy.s.sol --rpc-url $AEVUM_RPC_URL --private-key $DEPLOYE
 ## Submission
 
 - GitHub repo: this repo
-- Demo video: 3–5 min walkthrough (fund → deliver → release / refund / revoke)
+- Demo video: [`aevum-agent-escrow-demo.mp4`](./web/public/aevum-agent-escrow-demo.mp4) — 2:30 walkthrough (fund → deliver → release / refund / revoke)
 - Live deployment: verified on Aevum testnet, explorer hashes in `JUDGING.md`
 
 Deadline: 11 Dec 2026, 08:00 UTC.

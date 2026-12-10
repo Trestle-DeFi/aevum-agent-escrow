@@ -5,6 +5,10 @@ Three-screen demo for the live escrow at
 (QDay Aevum testnet, chain 44005). Built with Next.js (App Router) + [viem](https://viem.sh); no
 wallet SDKs — plain injected-wallet (`window.ethereum`) flows with MetaMask/Rabby.
 
+## Demo video
+
+[`aevum-agent-escrow-demo.mp4`](./public/aevum-agent-escrow-demo.mp4) — a 2:30 walkthrough of gasless funding, delivery and release, on-chain proof, and the spend-cap, revocation, and expiry guardrails.
+
 ## Screens
 
 1. **Fund escrow (gasless)** — build escrow terms, compute the on-chain

@@ -2,6 +2,7 @@
   base = "web"
   command = "npm run build"
   publish = ".next"
+  included_files = ["public/**"]
 
 [build.environment]
   NPM_FLAGS = "--no-audit --no-fund"
